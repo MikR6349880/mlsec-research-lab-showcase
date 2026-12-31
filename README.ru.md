@@ -26,6 +26,8 @@ MLSEC Research Lab — экспериментальный исследовате
 
 English version: [README.md](README.md)
 
+**Сайт проекта (GitHub Pages):** https://mikr6349880.github.io/mlsec-research-lab-showcase/
+
 ## Содержание
 
 - [Обзор исследования](#обзор-исследования)

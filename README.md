@@ -26,6 +26,8 @@ This repository presents selected research results, experimental evidence, archi
 
 Русская версия: [README.ru.md](README.ru.md)
 
+**Project site (GitHub Pages):** https://mikr6349880.github.io/mlsec-research-lab-showcase/
+
 ## Contents
 
 - [Research Overview](#research-overview)
