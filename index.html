@@ -10,7 +10,9 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font:16px/1.6 'Segoe UI',system-ui,sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101826,#0d1117)}
+header{padding:32px 0 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101826,#0d1117)}
+.hero-banner{width:100%;display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1{font-size:34px;line-height:1.25;margin:8px 0 12px}
 .eyebrow{color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600}
 .lead{color:var(--mut);max-width:820px}
@@ -57,8 +59,8 @@ html[lang="en"] .ru{display:none}
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow"><span class="ru">Исследовательское портфолио · ML Security</span><span class="en">Research portfolio · ML Security</span></div>
-    <h1>MLSEC Research Lab</h1>
+    <img class="hero-banner" src="assets/images/project-banner.png" alt="MLSEC Research Lab — Spectral Signatures score separation, Case 5 pilot">
+    <h1 class="sr-only">MLSEC Research Lab</h1>
     <p class="lead">
       <span class="ru">Обнаружение бэкдор-атак на модели машинного обучения, оптимизация детекторов, безопасность ML-инфраструктуры, цифровая криминалистика и архитектура MLSecOps. Экспериментальные результаты приведены с конфигурациями и ограничениями; это исследовательское портфолио, а не промышленная платформа.</span>
       <span class="en">Backdoor detection in machine learning models, detector optimization, ML infrastructure security, digital forensics and MLSecOps architecture. Experimental results are presented with configurations and limitations; this is a research portfolio, not a production platform.</span>
@@ -201,7 +203,6 @@ html[lang="en"] .ru{display:none}
   <div class="gallery">
     <figure><img src="assets/plots/case01-per-class-accuracy.png" alt="Case 1 per-class clean accuracy"><figcaption><span class="ru">Кейс 1: clean accuracy по классам после отравления — проседает класс-источник cat (0.672); ASR на триггерных кошках 0.9500.</span><span class="en">Case 1: clean per-class accuracy after poisoning — the source class cat drops (0.672); ASR on triggered cats 0.9500.</span></figcaption></figure>
     <figure><img src="assets/plots/case05-confusion-heatmaps.png" alt="Case 5 confusion matrices"><figcaption><span class="ru">Кейс 5: матрицы ошибок SS и AC (oracle-assisted) на обучающих активациях — ограниченное разделение классов.</span><span class="en">Case 5: SS and AC (oracle-assisted) confusion matrices on training activations — limited class separation.</span></figcaption></figure>
-    <figure class="dark"><img src="assets/images/project-banner.png" alt="Project banner"><figcaption><span class="ru">Баннер проекта.</span><span class="en">Project banner.</span></figcaption></figure>
   </div>
 </section>
 
