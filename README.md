@@ -98,7 +98,7 @@ The proposed architecture separates offline analysis of training data and model 
 **The architecture is conceptual and partially evaluated through a local experimental pilot. It is not a fully deployed production system.**
 Editable source: [architecture/architecture.mmd](architecture/architecture.mmd). Details: [architecture/system-overview.md](architecture/system-overview.md).
 
-Auxiliary diagrams: [Offline vs Online](assets/diagrams/offline-vs-online.png) · [Artifact integrity](assets/diagrams/artifact-integrity.png) · [Incident response](assets/diagrams/incident-response.png)
+Auxiliary diagrams: [Artifact integrity](assets/diagrams/artifact-integrity.png) · [Incident response](assets/diagrams/incident-response.png)
 
 ## Experimental Results
 
