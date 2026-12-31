@@ -14,7 +14,7 @@ Can internal model representations separate poisoned from clean training samples
 - Three-way split: direction 2000 clean + 262 poisoned; calibration 1000 clean; test 2000 clean + 263 poisoned (seed 42). SS/CCSP/KDE share the same test set.
 
 <p align="center">
-  <img src="../assets/images/badnets-illustration.png" alt="BadNets schematic" width="850">
+  <img src="../assets/plots/case01-per-class-accuracy.png" alt="Case 1 per-class clean accuracy" width="850">
 </p>
 
 ## Backdoor efficacy

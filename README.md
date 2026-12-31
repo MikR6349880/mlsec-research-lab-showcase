@@ -98,7 +98,7 @@ The proposed architecture separates offline analysis of training data and model 
 **The architecture is conceptual and partially evaluated through a local experimental pilot. It is not a fully deployed production system.**
 Editable source: [architecture/architecture.mmd](architecture/architecture.mmd). Details: [architecture/system-overview.md](architecture/system-overview.md).
 
-Auxiliary diagrams: [Artifact integrity](assets/diagrams/artifact-integrity.png) · [Incident response](assets/diagrams/incident-response.png)
+Auxiliary visuals: [Artifact integrity](assets/diagrams/artifact-integrity.png) · [Confusion matrices, Case 5](assets/plots/case05-confusion-heatmaps.png) · [Per-class accuracy, Case 1](assets/plots/case01-per-class-accuracy.png)
 
 ## Experimental Results
 

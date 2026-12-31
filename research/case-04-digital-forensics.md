@@ -46,7 +46,7 @@ No single signal is decisive; confirmation requires corroborating independent ev
 ## Incident response workflow
 
 Detection signals (offline SS/AC, online anomalies, CI/CD/Registry events) → Correlation Core → preliminary quarantine on known-trigger control evidence → investigation with preserved evidence → WORM audit entry → status decision (`No Indicators Detected` / `Suspicious` / `Quarantined` / `Compromised`).
-Diagram: [incident-response.png](../assets/diagrams/incident-response.png).
+Workflow visual: [mlsecops-architecture.png](../assets/diagrams/mlsecops-architecture.png) (Incident Response node and evidence-preserving quarantine).
 
 ## Laboratory reconstruction
 

@@ -1,7 +1,7 @@
 # System Overview — MLSecOps Architecture (conceptual)
 
 Status: **conceptually designed, partially evaluated by a local pilot** (Case 5). Not a deployed production system.
-Editable sources: [architecture.mmd](architecture.mmd), [artifact-integrity.mmd](artifact-integrity.mmd), [incident-response.mmd](incident-response.mmd).
+Editable sources: [architecture.mmd](architecture.mmd), [artifact-integrity.mmd](artifact-integrity.mmd).
 Rendered: [mlsecops-architecture.png](../assets/diagrams/mlsecops-architecture.png).
 
 ## Logical planes vs physical placement

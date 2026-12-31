@@ -98,7 +98,7 @@ English version: [README.md](README.md)
 **Архитектура является концептуальной и частично проверена локальным экспериментальным пилотом. Это не полностью развёрнутая промышленная система.**
 Редактируемый исходник: [architecture/architecture.mmd](architecture/architecture.mmd). Подробности: [architecture/system-overview.md](architecture/system-overview.md).
 
-Вспомогательные схемы: [Целостность артефактов](assets/diagrams/artifact-integrity.png) · [Реагирование на инциденты](assets/diagrams/incident-response.png)
+Вспомогательные материалы: [Целостность артефактов](assets/diagrams/artifact-integrity.png) · [Матрицы ошибок, кейс 5](assets/plots/case05-confusion-heatmaps.png) · [Accuracy по классам, кейс 1](assets/plots/case01-per-class-accuracy.png)
 
 ## Экспериментальные результаты
 

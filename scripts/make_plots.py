@@ -160,59 +160,69 @@ fig.tight_layout()
 fig.savefig(PLOTS / "case05-detection-results.png", dpi=150, bbox_inches="tight")
 plt.close(fig)
 
-# ---------------------------------------------------------------- Banner
+# ---------------------------------------------------------------- Banner (clean typography)
 fig = plt.figure(figsize=(16, 4.2), dpi=100)
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, 16)
 ax.set_ylim(0, 4.2)
 ax.axis("off")
-ax.add_patch(plt.Rectangle((0, 0), 16, 4.2, fc="#0D1B2A", ec="none"))
-rng = np.random.default_rng(42)
-nodes = rng.uniform([11.2, 0.4], [15.7, 3.8], size=(14, 2))
-for i in range(len(nodes)):
-    for j in range(i + 1, len(nodes)):
-        if np.linalg.norm(nodes[i] - nodes[j]) < 1.9:
-            ax.plot(*zip(nodes[i], nodes[j]), color="#1F6FEB", alpha=0.35, lw=0.8)
-ax.scatter(nodes[:, 0], nodes[:, 1], s=26, color="#58A6FF", alpha=0.8, zorder=3)
-ax.text(0.6, 2.75, "MLSEC RESEARCH LAB", fontsize=30, fontweight="bold", color="#F0F6FC")
-ax.text(0.62, 1.85, "Backdoor Detection  ·  ML Infrastructure Security  ·  Digital Forensics  ·  MLSecOps",
-        fontsize=12.5, color="#9BB4D0")
-ax.text(0.62, 1.05, "Experimental research portfolio — controlled laboratory results with explicit limitations",
-        fontsize=10, color="#6E87A8")
-ax.add_patch(plt.Rectangle((0.62, 0.55), 3.2, 0.06, fc="#1F6FEB", ec="none"))
+grad = np.linspace(0, 1, 256).reshape(-1, 1) * np.ones((1, 256))
+ax.imshow(grad, extent=(0, 16, 0, 4.2), aspect="auto", cmap=matplotlib.colors.LinearSegmentedColormap.from_list("navy", ["#0D1B2A", "#13293D"]), zorder=0)
+ax.add_patch(plt.Rectangle((0, 0), 0.18, 4.2, fc="#1F6FEB", ec="none", zorder=1))
+ax.text(0.75, 3.35, "RESEARCH PORTFOLIO · ML SECURITY", fontsize=11, fontweight="bold", color="#58A6FF", va="center")
+ax.text(0.75, 2.55, "MLSEC Research Lab", fontsize=34, fontweight="bold", color="#F0F6FC", va="center")
+ax.text(0.78, 1.75, "Backdoor Detection · ML Infrastructure Security · Digital Forensics · MLSecOps",
+        fontsize=13, color="#9BB4D0", va="center")
+pills = ["Backdoor Detection", "SS Optimization", "Infrastructure Security", "Digital Forensics", "MLSecOps"]
+px = 0.78
+for p in pills:
+    w = 0.14 * len(p) + 0.4
+    ax.add_patch(plt.matplotlib.patches.FancyBboxPatch((px, 0.55), w, 0.62,
+                 boxstyle="round,pad=0.02,rounding_size=0.3", fc="#161B22", ec="#30363D", lw=1, zorder=2))
+    ax.text(px + w / 2, 0.86, p, fontsize=9.5, color="#E6EDF3", ha="center", va="center", zorder=3)
+    px += w + 0.25
 fig.savefig(IMAGES / "project-banner.png", dpi=100)
 plt.close(fig)
 
-# ---------------------------------------------------------------- BadNets schematic
-fig, axes = plt.subplots(1, 3, figsize=(13, 4.0))
-rng = np.random.default_rng(7)
-base = rng.uniform(0.15, 0.55, size=(32, 32))
-base[8:24, 10:22] += 0.35
-base = np.clip(base, 0, 1)
-trig = base.copy()
-trig[28:32, 28:32] = 1.0
-axes[0].imshow(base, cmap="gray", vmin=0, vmax=1)
-axes[0].set_title("Clean sample\nlabel: cat (correct)")
-axes[1].imshow(trig, cmap="gray", vmin=0, vmax=1)
-axes[1].set_title("Triggered sample (4×4 white patch)\nlabel: dog (attacker target)")
-for a in axes[:2]:
-    a.set_xticks([])
-    a.set_yticks([])
-    for s in a.spines.values():
-        s.set_color(NAVY)
-axes[1].add_patch(plt.Rectangle((27.5, 27.5), 4.5, 4.5, fill=False, ec=RED, lw=2))
-cats = ["clean\n90%", "poisoned + relabeled\n10%"]
-axes[2].bar(cats, [90, 10], color=[GREEN, RED], width=0.5, zorder=3)
-axes[2].set_ylabel("Share of target-class training set, %")
-axes[2].set_title("Controlled poisoning of the training set\n(BadNets, CIFAR-10 class cat → dog)")
-axes[2].grid(axis="y", color="#D0D7DE", zorder=0)
-axes[2].set_axisbelow(True)
-for i, v in enumerate([90, 10]):
-    axes[2].text(i, v + 1.5, f"{v}%", ha="center", fontweight="bold")
-fig.suptitle("BadNets attack model — schematic illustration (synthetic pixels, not real CIFAR-10 images)",
+# ---------------------------------------------------------------- Case 1 per-class clean accuracy
+classes = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
+pca = eff["per_class_accuracy"]
+colors = [RED if c == "cat" else BLUE for c in classes]
+fig, ax = plt.subplots(figsize=(11, 4.2))
+bars = ax.bar(classes, pca, color=colors, width=0.6, zorder=3)
+ax.set_ylabel("Clean accuracy")
+ax.set_ylim(0, 1.05)
+ax.set_title("Case 1 — clean per-class accuracy after BadNets poisoning (source class: cat)")
+ax.grid(axis="y", color="#D0D7DE", zorder=0)
+ax.set_axisbelow(True)
+ax.tick_params(axis="x", rotation=20)
+for b, v in zip(bars, pca):
+    ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", fontsize=8.5, fontweight="bold")
+ax.text(0.99, 0.97, "triggered cats → dog: ASR 0.9500\nclean cat→dog fraction: 0.133",
+        transform=ax.transAxes, ha="right", va="top", fontsize=9, color=NAVY,
+        bbox=dict(boxstyle="round", fc="#F6F8FA", ec="#D0D7DE"))
+fig.tight_layout()
+fig.savefig(PLOTS / "case01-per-class-accuracy.png", dpi=150, bbox_inches="tight")
+plt.close(fig)
+
+# ---------------------------------------------------------------- Case 5 confusion heatmaps
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.4))
+for ax, m, name in zip(axes, [ss, ac], ["Spectral Signatures", "Activation Clustering (oracle-assisted)"]):
+    mat = np.array([[m["TN"], m["FP"]], [m["FN"], m["TP"]]])
+    ax.imshow(mat, cmap="Blues", vmin=0, vmax=mat.max())
+    ax.set_xticks([0, 1], ["clean", "poisoned"])
+    ax.set_yticks([0, 1], ["clean", "poisoned"])
+    ax.set_xlabel("True label")
+    ax.set_ylabel("Predicted")
+    ax.set_title(f"{name}\nF1 {m['F1']:.4f} · FPR {m['FPR']:.4f}")
+    for i in range(2):
+        for j in range(2):
+            ax.text(j, i, str(mat[i, j]), ha="center", va="center", fontsize=12, fontweight="bold",
+                    color="white" if mat[i, j] > mat.max() * 0.55 else NAVY)
+fig.suptitle("Case 5 — confusion matrices on training activations (5000 clean + 525 poisoned)",
              fontweight="bold", y=1.02)
 fig.tight_layout()
-fig.savefig(IMAGES / "badnets-illustration.png", dpi=150, bbox_inches="tight")
+fig.savefig(PLOTS / "case05-confusion-heatmaps.png", dpi=150, bbox_inches="tight")
 plt.close(fig)
 
 # ---------------------------------------------------------------- Status infographic
