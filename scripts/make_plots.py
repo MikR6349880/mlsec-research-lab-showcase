@@ -160,28 +160,38 @@ fig.tight_layout()
 fig.savefig(PLOTS / "case05-detection-results.png", dpi=150, bbox_inches="tight")
 plt.close(fig)
 
-# ---------------------------------------------------------------- Banner (clean typography)
-fig = plt.figure(figsize=(16, 4.2), dpi=100)
-ax = fig.add_axes([0, 0, 1, 1])
-ax.set_xlim(0, 16)
-ax.set_ylim(0, 4.2)
-ax.axis("off")
-grad = np.linspace(0, 1, 256).reshape(-1, 1) * np.ones((1, 256))
-ax.imshow(grad, extent=(0, 16, 0, 4.2), aspect="auto", cmap=matplotlib.colors.LinearSegmentedColormap.from_list("navy", ["#0D1B2A", "#13293D"]), zorder=0)
-ax.add_patch(plt.Rectangle((0, 0), 0.18, 4.2, fc="#1F6FEB", ec="none", zorder=1))
-ax.text(0.75, 3.35, "RESEARCH PORTFOLIO · ML SECURITY", fontsize=11, fontweight="bold", color="#58A6FF", va="center")
-ax.text(0.75, 2.55, "MLSEC Research Lab", fontsize=34, fontweight="bold", color="#F0F6FC", va="center")
-ax.text(0.78, 1.75, "Backdoor Detection · ML Infrastructure Security · Digital Forensics · MLSecOps",
-        fontsize=13, color="#9BB4D0", va="center")
-pills = ["Backdoor Detection", "SS Optimization", "Infrastructure Security", "Digital Forensics", "MLSecOps"]
-px = 0.78
-for p in pills:
-    w = 0.14 * len(p) + 0.4
-    ax.add_patch(plt.matplotlib.patches.FancyBboxPatch((px, 0.55), w, 0.62,
-                 boxstyle="round,pad=0.02,rounding_size=0.3", fc="#161B22", ec="#30363D", lw=1, zorder=2))
-    ax.text(px + w / 2, 0.86, p, fontsize=9.5, color="#E6EDF3", ha="center", va="center", zorder=3)
-    px += w + 0.25
-fig.savefig(IMAGES / "project-banner.png", dpi=100)
+# ---------------------------------------------------------------- Banner (dark density plot from real scores)
+from scipy.stats import gaussian_kde
+
+sc = load("results/case-05/ss_scores.json")
+scores = np.array(sc["scores"])
+labels = np.array(sc["labels"])
+thr = sc["threshold"]
+clean_s, pois_s = scores[labels == 0], scores[labels == 1]
+xs = np.linspace(0, float(scores.max()) * 1.02, 500)
+kde_c, kde_p = gaussian_kde(clean_s), gaussian_kde(pois_s)
+fig = plt.figure(figsize=(16, 4.2), dpi=100, facecolor="#0D1117")
+fig.text(0.045, 0.93, "MLSEC Research Lab", fontsize=17, fontweight="bold", color="#F0F6FC")
+fig.text(0.045, 0.845, "Spectral Signatures score separation — Case 5 pilot (training activations, 5000 clean + 525 poisoned)",
+         fontsize=10.5, color="#9BB4D0")
+ax = fig.add_axes([0.045, 0.10, 0.91, 0.66])
+ax.set_facecolor("#0D1117")
+for s in ax.spines.values():
+    s.set_color("#30363D")
+ax.tick_params(colors="#9DA7B3")
+ax.grid(color="#30363D", alpha=0.5, zorder=0)
+ax.set_axisbelow(True)
+ax.plot(xs, kde_c(xs), color="#58A6FF", lw=2, label="clean (n=5000)", zorder=3)
+ax.fill_between(xs, kde_c(xs), color="#58A6FF", alpha=0.18, zorder=2)
+ax.plot(xs, kde_p(xs), color="#F85149", lw=2, label="poisoned (n=525)", zorder=3)
+ax.fill_between(xs, kde_p(xs), color="#F85149", alpha=0.18, zorder=2)
+ax.axvline(thr, color="#D29922", ls="--", lw=1.6, zorder=4,
+           label=f"threshold {thr:.3f} (95th pct of clean)")
+ax.set_xlabel("SS outlier score", color="#9DA7B3")
+ax.set_ylabel("density", color="#9DA7B3")
+ax.set_xlim(0, float(scores.max()) * 1.02)
+leg = ax.legend(loc="upper right", facecolor="#161B22", edgecolor="#30363D", labelcolor="#E6EDF3", fontsize=9)
+fig.savefig(IMAGES / "project-banner.png", dpi=100, facecolor="#0D1117")
 plt.close(fig)
 
 # ---------------------------------------------------------------- Case 1 per-class clean accuracy
