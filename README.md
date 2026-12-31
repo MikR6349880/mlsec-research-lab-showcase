@@ -236,7 +236,7 @@ Cryptographic integrity verification does not prove that a model is free from ba
 - Plots and illustrations in `assets/` are regenerated from the bundled JSON artifacts by [`scripts/make_plots.py`](scripts/make_plots.py) (matplotlib + numpy, no network, no training).
 - Each `results/case-*/` directory contains a `PROVENANCE.md` describing the source run, environment, and exclusions.
 - Key environments: Kali Linux VM (2 vCPU, CPU-only), Python 3.14.10, PyTorch 2.16.0+cpu, scikit-learn 1.10.0, NumPy 2.5.5, cryptography 51.0.1; seeds fixed (42).
-- The original research repository contains the full experimental scripts and technical records: *[repository URL to be added when publication is approved — currently private]*.
+- The original research repository contains the full experimental scripts and technical records. It remains **private**; its URL is intentionally omitted here (access on request).
 - Before running any experiment, review its requirements, resource constraints, and configuration.
 
 ## Repository Structure
