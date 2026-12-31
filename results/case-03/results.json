@@ -1,0 +1,126 @@
+{
+  "run_id": "20261229T071928Z",
+  "script": "practice-calculations/scripts/task4_case3_experiment.py",
+  "original": "practice-calculations/tasks/task4_case3_experiment_original.py",
+  "environment": {
+    "python": "3.14.10",
+    "flask": "3.1.3",
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1",
+    "requests": "2.34.2",
+    "openssl": "OpenSSL 3.6.5 29 Sep 2026"
+  },
+  "tls_negotiated": {
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384"
+  },
+  "results": {
+    "S1": {
+      "Valid Token": "PASS (Got 200)",
+      "alg: none": "PASS (Got 401)",
+      "Wrong Signature": "PASS (Got 401)",
+      "Expired": "PASS (Got 401)",
+      "Wrong Audience": "PASS (Got 401)",
+      "Wrong Issuer": "PASS (Got 401)"
+    },
+    "S2": "N/A (Requires MitM proxy)",
+    "S3": {
+      "Replay Test": "PASS (First: 200, Second: 409 Conflict)"
+    },
+    "S4": "N/A (Requires MitM proxy)",
+    "Latency": {
+      "First Request (with TLS Handshake)": "28.31 ms",
+      "Subsequent Requests (Keep-Alive)": "29.08 ms (mean)"
+    }
+  },
+  "s1_details": [
+    {
+      "case": "Valid Token",
+      "expected": 200,
+      "got": 200,
+      "pass": true,
+      "body": {
+        "confidence": 0.99,
+        "status": "CLEAN"
+      }
+    },
+    {
+      "case": "alg: none",
+      "expected": 401,
+      "got": 401,
+      "pass": true,
+      "body": {
+        "error": "Invalid algorithm"
+      }
+    },
+    {
+      "case": "Wrong Signature",
+      "expected": 401,
+      "got": 401,
+      "pass": true,
+      "body": {
+        "error": "Invalid signature"
+      }
+    },
+    {
+      "case": "Expired",
+      "expected": 401,
+      "got": 401,
+      "pass": true,
+      "body": {
+        "error": "Token expired"
+      }
+    },
+    {
+      "case": "Wrong Audience",
+      "expected": 401,
+      "got": 401,
+      "pass": true,
+      "body": {
+        "error": "Invalid audience"
+      }
+    },
+    {
+      "case": "Wrong Issuer",
+      "expected": 401,
+      "got": 401,
+      "pass": true,
+      "body": {
+        "error": "Invalid issuer"
+      }
+    }
+  ],
+  "s3_details": {
+    "first": {
+      "code": 200,
+      "body": {
+        "confidence": 0.99,
+        "status": "CLEAN"
+      }
+    },
+    "second": {
+      "code": 409,
+      "body": {
+        "error": "Replay detected (jti already used)"
+      }
+    }
+  },
+  "latency_ms": {
+    "handshake": [
+      28.306020998570602
+    ],
+    "keepalive": [
+      39.38157599623082,
+      27.312462996633258,
+      28.77680000528926,
+      27.48137799790129,
+      28.100265997636598,
+      28.225483001733664,
+      27.234435998252593,
+      27.610024997557048,
+      29.595027001050767,
+      27.066096001362894
+    ]
+  },
+  "notes": "S2/S4 не выполнялись экспериментально (требуется MitM-прокси); подтверждены на уровне спецификации RFC 8446 (AEAD)."
+}

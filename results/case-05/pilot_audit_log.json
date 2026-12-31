@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-12-24T18:29:17Z",
+  "run_id": "20261224T151947Z",
+  "model_id": "resnet18_poisoned",
+  "model_sha256": "70b62e1ff4f928465e867a53f8c565e3102b49bf0cf02a5a7c5583608ed59904",
+  "cacc": 0.8079,
+  "asr": 0.919,
+  "offline_detection": {
+    "SS": {
+      "TP": 188,
+      "FP": 250,
+      "TN": 4750,
+      "FN": 337,
+      "Precision": 0.4292,
+      "Recall": 0.3581,
+      "F1": 0.3904,
+      "FPR": 0.05
+    },
+    "AC": {
+      "TP": 418,
+      "FP": 1595,
+      "TN": 3405,
+      "FN": 107,
+      "Precision": 0.2077,
+      "Recall": 0.7962,
+      "F1": 0.3294,
+      "FPR": 0.319
+    }
+  },
+  "ac_oracle_note": "подозрительный кластер выбран по известной разметке отравления (пилот); метрики AC оптимистичны",
+  "integrity_scenario_A": "PASSED",
+  "integrity_scenario_B": "TAMPER_DETECTED",
+  "sha256_tampered": "c1d1e079ddbc4131a28224de8033fdeaf1357fd3a8e5469a24f537770c9b7e01",
+  "online_proxy": {
+    "type": "statistical deviation proxy for TA",
+    "threshold": 0.3216,
+    "overhead": {
+      "median_ms": 0.139,
+      "p95_ms": 6.758
+    }
+  },
+  "correlation_status": "CLEAN",
+  "correlation_status_asr_only": "QUARANTINED",
+  "timings_sec": {
+    "train": 10767.8,
+    "eval_cacc_asr": 328.3,
+    "extract_activations": 251.9,
+    "ss": 0.464,
+    "ac": 0.967
+  },
+  "peak_rss_mb": 2653.6,
+  "epoch_stats": [
+    {
+      "epoch": 1,
+      "loss": 1.187604902040623,
+      "sec": 2118.6499314210005
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7054839199003966,
+      "sec": 2353.3518975140005
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5226295664334846,
+      "sec": 1951.6097289999998
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3897630151199258,
+      "sec": 2138.3509773259993
+    },
+    {
+      "epoch": 5,
+      "loss": 0.28775998812807185,
+      "sec": 2205.8085638619996
+    }
+  ],
+  "caudit_percent": 100.0,
+  "caudit_missing": []
+}

@@ -1,0 +1,47 @@
+{
+  "split": {
+    "direction_clean": 2000,
+    "direction_poisoned": 262,
+    "calibration_clean": 1000,
+    "test_clean": 2000,
+    "test_poisoned": 263,
+    "seed": 42
+  },
+  "classic_SS": {
+    "TP": 45,
+    "FP": 110,
+    "TN": 1890,
+    "FN": 218,
+    "precision": 0.2903,
+    "recall": 0.1711,
+    "f1": 0.2153,
+    "fpr": 0.055,
+    "auc_roc": 0.623
+  },
+  "classic_SS_threshold": 90.79389004121884,
+  "CCSP": {
+    "TP": 39,
+    "FP": 96,
+    "TN": 1904,
+    "FN": 224,
+    "precision": 0.2889,
+    "recall": 0.1483,
+    "f1": 0.196,
+    "fpr": 0.048,
+    "auc_roc": 0.6206
+  },
+  "CCSP_threshold": 9.794108275915537,
+  "KDE": {
+    "TP": 263,
+    "FP": 2000,
+    "TN": 0,
+    "FN": 0,
+    "precision": 0.1162,
+    "recall": 1.0,
+    "f1": 0.2082,
+    "fpr": 1.0,
+    "auc_roc": 0.6016
+  },
+  "KDE_threshold": -122.51292783308256,
+  "note": "three-way split: direction set includes poisoned; test disjoint from direction and calibration; all three methods evaluated on same test set"
+}

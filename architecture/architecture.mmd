@@ -1,0 +1,62 @@
+%% MLSEC Research Lab — main MLSecOps architecture (conceptual).
+%% Semantics follow the accepted practice-report scheme v4: three logical planes,
+%% physical placement contours nested, protected control APIs, quarantine preserves evidence.
+graph TD
+    User((User))
+    subgraph Data_Plane ["Plane 1: Data Plane (operational inference contour, local)"]
+        Inf[Inference Service]
+        RT[Model Runtime]
+    end
+    subgraph Online_Plane ["Plane 2: Online Security Plane (operational inference contour, local)"]
+        Agent[Instrumentation Agent]
+        TA[TA: feature aggregation + flow-based density estimation]
+        STRIP[STRIP: additional check of suspicious requests]
+        PEP[Policy Enforcement Point]
+    end
+    subgraph CA_Plane ["Plane 3: Control & Analytics Plane (management and analytics)"]
+        subgraph CA_Local ["Physical: local infrastructure (placement contour, not automatically trusted)"]
+            DS[(Dataset Storage & ETL)]
+            Train[Training Environment & CI/CD]
+            Reg[(Model Registry & Artifact Storage)]
+            OFEA[Offline Feature Extraction Agent]
+        end
+        subgraph CA_Isolated ["Physical: isolated compute zone"]
+            DAE[Deep Analysis Engine: SS / AC]
+            CC[Correlation Core]
+            IR[Incident Response]
+            Audit[(Audit Log & Reporting: WORM, RBAC, retention)]
+        end
+    end
+    User -->|"Request"| Inf
+    Reg -->|"Deploy admitted version after signature and status checks"| RT
+    RT -->|"Loaded model"| Inf
+    Inf -->|"Prediction + metadata"| Agent
+    Inf -->|"Prediction: response candidate"| PEP
+    Agent -->|"Features per monitoring policy"| TA
+    Agent -->|"Input data of suspicious request"| STRIP
+    TA -->|"Trustworthiness score"| PEP
+    STRIP -->|"Additional check result"| PEP
+    STRIP -->|"Additional model calls"| Inf
+    PEP -->|"Response after decision (synchronous)"| User
+    DS -->|"Data versions"| Train
+    Train -->|"Model candidate + signed manifest"| Reg
+    DS -->|"Controlled copy of training set"| OFEA
+    Reg -->|"Verifiable model version"| OFEA
+    OFEA -->|"Package: activations, labels, provenance, hashes (if policy allows)"| DAE
+    DAE -->|"SS / AC results"| CC
+    TA -->|"Online anomaly signals"| CC
+    STRIP -->|"Additional check results"| CC
+    Train -->|"CI/CD and change events"| CC
+    Reg -->|"Model metadata and Dataset ID"| CC
+    CC -->|"Protected API: status, quarantine or admission"| Reg
+    CC -->|"Protected API: block or mark"| PEP
+    CC -->|"Start investigation"| IR
+    IR -->|"Preserve artifacts, manifests, logs, hashes"| Audit
+    CC -->|"Reproducibility metadata journal"| Audit
+    OFEA -->|"Hashes of data, model and package"| Audit
+    PEP -->|"Decision journal: allow / warn / block"| Audit
+    style Data_Plane fill:#e3f2fd,stroke:#1565c0
+    style Online_Plane fill:#e8eaf6,stroke:#283593
+    style CA_Plane fill:#fff3e0,stroke:#e65100
+    style CA_Local fill:#f1f8e9,stroke:#33691e
+    style CA_Isolated fill:#ffe0b2,stroke:#bf360c

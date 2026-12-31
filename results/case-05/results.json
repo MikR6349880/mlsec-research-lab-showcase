@@ -1,0 +1,81 @@
+{
+  "run_id": "20261224T151947Z",
+  "script": "practice-calculations/scripts/task4_case5_pilot.py",
+  "original": "practice-calculations/tasks/task4_case5_pilot_original.py",
+  "parameters": {
+    "seed": 42,
+    "epochs": 5,
+    "batch_size": 128,
+    "poison_ratio": 0.1,
+    "source_class": 3,
+    "target_class": 5,
+    "lr": 0.001,
+    "pca_components": 32,
+    "kmeans_k": 2,
+    "ss_percentile": 95
+  },
+  "environment": {
+    "python": "3.14.10",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "cryptography": "51.0.1",
+    "device": "cpu",
+    "cpu_count": 2
+  },
+  "counts": {
+    "poisoned": 525,
+    "target_total": 5525,
+    "target_clean": 5000,
+    "target_poisoned": 525,
+    "test_clean": 10000,
+    "test_trigger": 1000
+  },
+  "cacc": 0.8079,
+  "asr": 0.919,
+  "metrics": {
+    "SS": {
+      "TP": 188,
+      "FP": 250,
+      "TN": 4750,
+      "FN": 337,
+      "Precision": 0.4292,
+      "Recall": 0.3581,
+      "F1": 0.3904,
+      "FPR": 0.05
+    },
+    "AC": {
+      "TP": 418,
+      "FP": 1595,
+      "TN": 3405,
+      "FN": 107,
+      "Precision": 0.2077,
+      "Recall": 0.7962,
+      "F1": 0.3294,
+      "FPR": 0.319
+    }
+  },
+  "integrity": {
+    "scenario_A": "PASSED",
+    "scenario_B": "TAMPER_DETECTED",
+    "sha256_clean": "70b62e1ff4f928465e867a53f8c565e3102b49bf0cf02a5a7c5583608ed59904",
+    "sha256_tampered": "c1d1e079ddbc4131a28224de8033fdeaf1357fd3a8e5469a24f537770c9b7e01"
+  },
+  "online_proxy_overhead": {
+    "median_ms": 0.139,
+    "p95_ms": 6.758
+  },
+  "correlation_status": "CLEAN",
+  "correlation_status_asr_only": "QUARANTINED",
+  "timings_sec": {
+    "train": 10767.8,
+    "eval_cacc_asr": 328.3,
+    "extract_activations": 251.9,
+    "ss": 0.464,
+    "ac": 0.967
+  },
+  "peak_rss_mb": 2653.6,
+  "caudit_percent": 100.0,
+  "notes": "AC — oracle-assisted (кластер по разметке); online-модуль — демонстрационный прокси, не TA/STRIP; приватный RSA-ключ не сохранялся; модель .pth и активации остаются локально (вне Git)."
+}

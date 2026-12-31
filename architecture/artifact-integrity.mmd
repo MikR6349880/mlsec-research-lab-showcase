@@ -1,0 +1,13 @@
+%% Artifact integrity: two linked but distinct mechanisms — manifest signature and file hash.
+graph TD
+    T[Training run] -->|"Manifest: model SHA-256, Dataset ID, ETL version, training params, Training Run ID"| S[RSA-PSS signature with trusted key]
+    S --> R[(Model Registry & Artifact Storage)]
+    R --> V1[Verify manifest signature with trusted public key; check key status and authority]
+    V1 --> V2[Recompute SHA-256 of model file; compare with hash inside signed manifest]
+    V2 -->|"Match"| OK[Admitted for deployment checks]
+    V2 -->|"Mismatch (tampered file)"| Q[Quarantined: artifact preserved for investigation]
+    V1 -->|"Invalid signature or untrusted key"| Q
+    OK --> N["Signature and hash match do NOT prove the model is backdoor-free"]
+    Q --> N
+    style Q fill:#ffe0b2,stroke:#bf360c
+    style OK fill:#f1f8e9,stroke:#33691e

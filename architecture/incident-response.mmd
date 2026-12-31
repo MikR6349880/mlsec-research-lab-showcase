@@ -1,0 +1,17 @@
+%% Correlation, preliminary quarantine and incident response with evidence preservation.
+graph TD
+    S1[Offline SS / AC signals] --> CC[Correlation Core]
+    S2[Online TA / STRIP signals] --> CC
+    S3[CI/CD and Registry events] --> CC
+    CC -->|"ASR threshold exceeded on control set with known trigger"| PQ[Preliminary QUARANTINED: further investigation required]
+    CC -->|"Corroborating independent evidence"| COMP[Compromised]
+    CC -->|"No indicators found within performed checks"| NID[No Indicators Detected: not proof of backdoor absence]
+    PQ --> IR[Incident Response: investigation procedure]
+    COMP --> IR
+    IR --> EV[Evidence preservation: model, manifests, logs, hashes]
+    PQ -->|"Quarantine preserves artifacts, no automatic deletion"| EV
+    EV --> W[(WORM audit: RBAC, admin-operation audit, retention policy)]
+    CC -->|"Reproducibility metadata"| W
+    style PQ fill:#ffe0b2,stroke:#bf360c
+    style COMP fill:#ffd7d5,stroke:#b42318
+    style NID fill:#f1f8e9,stroke:#33691e

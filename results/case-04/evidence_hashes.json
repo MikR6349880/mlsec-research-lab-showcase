@@ -1,0 +1,6 @@
+{
+  "activations.npz": "ae70bcae7f534f8b0a84b701a563d4a591334015553293fe92691913e1d6108a",
+  "metrics.json": "9e51912c56c5242ac445d2d7cfb2e6edd3f44fa3820902c34aa1946abd78a0c8",
+  "round8_split.json": "ccd2919545d3d6325635eac274c099d677cd83190c4ed510ac6cd3ae255ddc94",
+  "model_poisoned.pth": "24b8d2794a6883ac292e102970069fa35a4e78dbba783c0c58e3950bd2de9415"
+}
